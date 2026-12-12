@@ -35,8 +35,10 @@ run() {
 app() {
     local id=$1 cmd=$2 version=$3 summary=$4
     test -x "$dest/bin/$cmd"
-    riscv64-linux-gnu-strip "$dest"/bin/*
-    riscv64-linux-gnu-readelf -l "$dest/bin/$cmd" | grep 'interpreter: /lib/ld-musl-riscv64.so.1]'
+    if [[ "$runtime" = io.github.temidaradev.Musl ]]; then
+        riscv64-linux-gnu-strip "$dest"/bin/*
+    fi
+    riscv64-linux-gnu-readelf -l "$dest/bin/$cmd" | grep -F "interpreter: $interpreter]"
     cat > "$dest/../metadata" <<META
 [Application]
 name=$id
@@ -44,8 +46,8 @@ runtime=$runtime/riscv64/1
 command=$cmd
 META
     python3 /work/scripts/appstream.py "$dest" "$@"
-    flatpak build-finish "$dest/.."
-    printf '%s\t%s\t%s\t%s\n' "$id" "$cmd" "$version" "$summary" >> "$out/catalog.tsv"
+    flatpak build-finish "${finish_args[@]}" "$dest/.."
+    printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$id" "$cmd" "$version" "$summary" "$5" "$6" >> "$out/catalog.tsv"
 }
 
 for recipe in /work/apps/*.sh; do
@@ -53,6 +55,8 @@ for recipe in /work/apps/*.sh; do
         cd "$(mktemp -d)"
         dest="$out/apps/$(basename "$recipe" .sh)/files"
         mkdir -p "$dest/bin"
+        interpreter=/lib/ld-musl-riscv64.so.1
+        finish_args=()
         source "$recipe"
         test -s "$dest/../metadata"
     )

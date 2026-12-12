@@ -8,3 +8,8 @@ RUN dpkg --add-architecture riscv64 && apt-get update && \
     for deb in *.deb; do dpkg-deb -x "$deb" .; done && \
     rm -rf /var/lib/apt/lists/* ./*.deb
 WORKDIR /work
+
+COPY scripts/desktop-runtime /tmp/desktop-runtime
+RUN /tmp/desktop-runtime && rm -rf /desktop/debs /var/lib/apt/lists/*
+COPY scripts/platform.py /tmp/platform.py
+RUN python3 /tmp/platform.py

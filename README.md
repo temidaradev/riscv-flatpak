@@ -1,16 +1,34 @@
 # RISC-V Flatpak
 
-An independent Flatpak remote for Linux on riscv64. Packages are cross-compiled in Docker, tested with QEMU and signed locally for distribution through GitHub.
+An independent Flatpak remote for Linux on riscv64. Browse the [app marketplace](https://temidaradev.github.io/riscv-flatpak/) to install a desktop player or terminal tools. Each listing offers a Flatpak reference file and terminal commands.
 
 The public key in [signing-key.asc](signing-key.asc) has fingerprint `DFF5 4ABE 7757 630D D185 B4FA 53A2 F0E2 2F9C E5D8`.
 
 ## Install on riscv64
 
-Run `flatpak --default-arch` to check for `riscv64`. The [catalog](https://temidaradev.github.io/riscv-flatpak/) lists each command and version.
+Run `flatpak --default-arch` to check for `riscv64`. Add the remote once and list its apps.
 
 ```sh
 flatpak remote-add --user --if-not-exists riscv https://temidaradev.github.io/riscv-flatpak/riscv.flatpakrepo
 flatpak remote-ls --user --app riscv
+```
+
+### Kopuz 1.2.0
+
+```sh
+flatpak install --user riscv io.github.temidaradev.Kopuz
+flatpak run io.github.temidaradev.Kopuz
+```
+
+While the player is open, run `flatpak run --command=kopuzctl io.github.temidaradev.Kopuz status` to check playback. The bundled daemon uses its own socket and Flatpak data directory.
+
+This [community build](https://github.com/temidaradev/kopuz-riscv64/tree/893a21415e3dbd3adf77b5736f1a208ea0dd02e2) requests network access for streaming, read-only Music folder access, Wayland or fallback X11, shared IPC, PulseAudio and the Kopuz media controls bus name. Flatpak installs the Debian-based `io.github.temidaradev.Desktop/riscv64/1` runtime automatically. It uses Mesa software rendering. The first window can take several seconds to appear on a VisionFive 2.
+
+Tested with a local WAV on Wayland. Online services have not been verified. This build does not bundle a JavaScript engine for YouTube playback.
+
+### Lua and SQLite
+
+```sh
 flatpak install --user riscv io.github.temidaradev.Lua io.github.temidaradev.SQLite
 flatpak run io.github.temidaradev.Lua -e 'print(6*7)'
 flatpak run io.github.temidaradev.SQLite :memory: 'select 6*7;'
@@ -22,7 +40,11 @@ These are community builds of [Lua](https://www.lua.org/) and [SQLite](https://w
 
 ## Build and contribute
 
-Run `make test` from a checkout with Docker and Make. This builds in a Debian container, verifies upstream tarball hashes, cross-compiles for RV64GC with the LP64D ABI and runs each recipe's test under QEMU. It then exports a disposable signed repository and verifies a fresh OSTree pull. GitHub Actions runs the same command. No production signing material is needed.
+Run `make test` from a checkout with Docker and Make. This builds in a Debian container, checks download hashes, cross-compiles the terminal apps for RV64GC with the LP64D ABI, verifies the Kopuz dynamic dependencies and runs smoke tests under QEMU. It then exports a disposable signed repository and verifies a fresh OSTree pull. GitHub Actions runs the same command. No production signing material is needed.
+
+The Kopuz recipe downloads a [pinned bundle](https://github.com/temidaradev/riscv-flatpak/releases/tag/kopuz-893a214) containing the player, daemon, control utility and license notices. To rebuild it from source in a fresh checkout, use the [fork’s cross-build prerequisites](https://github.com/temidaradev/kopuz-riscv64/blob/893a21415e3dbd3adf77b5736f1a208ea0dd02e2/riscv64/README.md), Python 3.11+ and `SYSROOT=/absolute/path/to/sysroot scripts/kopuz-bundle`. The script prints the SHA-256 for the resulting archive. When updating Kopuz, publish the new bundle and pin its URL and digest in `apps/kopuz.sh`.
+
+The desktop runtime is assembled from Debian trixie riscv64 packages. Its package version manifest and copyright files are in `/usr/share/doc` inside the sandbox. Refresh Docker's cached packages before a runtime update with `docker build --pull --no-cache -t riscv-flatpak:local .`.
 
 To add a command-line app, copy a recipe from [apps](apps/) and open a pull request.
 

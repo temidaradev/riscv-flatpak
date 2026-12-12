@@ -22,8 +22,9 @@ echo "Signing with $key"
 gpg --export "$key" > /tmp/key.gpg
 export_args=(--gpg-sign="$key" --arch=riscv64 --no-update-summary)
 flatpak build-export "${export_args[@]}" --runtime "$repo" .build/runtime 1
+flatpak build-export "${export_args[@]}" --runtime "$repo" /desktop/platform 1
 for app in .build/apps/*; do
-    flatpak build-export "${export_args[@]}" "$repo" "$app" stable
+    flatpak build-export "${export_args[@]}" --disable-sandbox "$repo" "$app" stable
 done
 flatpak build-update-repo --title="RISC-V Flatpak" --gpg-sign="$key" \
     --generate-static-deltas --prune "$repo"
@@ -36,18 +37,18 @@ ostree --repo=/tmp/check pull --mirror --untrusted verify
 while IFS=$'\t' read -r id cmd version summary; do
     ostree --repo=/tmp/check rev-parse "app/$id/riscv64/stable"
 done < .build/catalog.tsv
-if [[ $1 = release ]]; then
-    rm -rf "$repo/tmp" "$repo/.lock"
-    cp signing-key.asc /tmp/site/
-    cat > /tmp/site/riscv.flatpakrepo <<REPO
+cat > /tmp/site/riscv.flatpakrepo <<REPO
 [Flatpak Repo]
 Title=RISC-V Flatpak
 Url=https://temidaradev.github.io/riscv-flatpak/repo/
 Homepage=https://github.com/temidaradev/riscv-flatpak
 GPGKey=$(base64 -w0 /tmp/key.gpg)
 REPO
+python3 scripts/site.py "$key"
+if [[ $1 = release ]]; then
+    rm -rf "$repo/tmp" "$repo/.lock"
+    cp signing-key.asc /tmp/site/
     touch /tmp/site/.nojekyll
-    python3 scripts/site.py "$key"
     rm -rf /site/repo
     cp -R /tmp/site/. /site/
 fi

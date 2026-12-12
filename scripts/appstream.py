@@ -6,7 +6,13 @@ from pathlib import Path
 
 dest, app_id, command, version, summary, license_id, url, date = sys.argv[1:]
 tree = ET.Element("components", version="0.15")
-component = ET.SubElement(tree, "component", type="console-application")
+desktop = (Path(dest) / f"share/applications/{app_id}.desktop").exists()
+kind = "desktop-application" if desktop else "console-application"
+component = ET.SubElement(tree, "component", type=kind)
+if desktop:
+    ET.SubElement(component, "launchable", type="desktop-id").text = app_id + ".desktop"
+    ET.SubElement(component, "icon", type="stock").text = app_id
+    ET.SubElement(ET.SubElement(component, "categories"), "category").text = "AudioVideo"
 ET.SubElement(component, "id").text = app_id
 ET.SubElement(component, "metadata_license").text = "CC0-1.0"
 ET.SubElement(component, "project_license").text = license_id

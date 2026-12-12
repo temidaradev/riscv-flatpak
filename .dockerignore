@@ -1,1 +1,4 @@
 *
+!scripts/
+!scripts/desktop-runtime
+!scripts/platform.py
