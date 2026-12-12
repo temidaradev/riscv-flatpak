@@ -1,0 +1,12 @@
+#!/bin/bash
+set -eu
+export GNUPGHOME="$HOME/.local/share/riscv-flatpak/gnupg"
+if [[ -e "$GNUPGHOME" || -e signing-key.asc ]]; then
+  echo 'Refusing to replace an existing signing identity.' >&2
+  exit 1
+fi
+mkdir -m700 -p "$GNUPGHOME"
+gpg --batch --pinentry-mode loopback --passphrase '' --quick-gen-key \
+  'RISC-V Flatpak repository <riscv-flatpak@users.noreply.github.com>' rsa3072 sign 0
+gpg --armor --export > signing-key.asc
+gpg --fingerprint
