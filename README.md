@@ -26,6 +26,22 @@ FeaturedListingURL=https://temidaradev.github.io/riscv-flatpak/featured-riscv64.
 
 The publisher generates the list from the same catalog as the web marketplace. Discover only shows items it can resolve through the configured backends.
 
+### Codex CLI 0.177.3
+
+This is a community package of the [riscv64 port](https://github.com/temidaradev/codex-riscv64/releases/tag/v0.177.3). Run these commands in a terminal.
+
+```sh
+flatpak install --user riscv io.github.temidaradev.Codex
+flatpak run --user io.github.temidaradev.Codex --version
+flatpak run --user io.github.temidaradev.Codex
+```
+
+The app requests network access. Its settings and sign-in live in the app's private data directory. It leaves a native `codex` command and its configuration alone.
+
+**Experimental limitation.** On VisionFive 2, Flatpak blocks the nested Bubblewrap sandbox required for Codex shell commands. Use the [native CLI](https://github.com/temidaradev/codex-riscv64/blob/main/RISCV64.md) for project work. The Flatpak keeps the standard Codex sandbox policy. No host filesystem or host command access is requested.
+
+The Debian terminal runtime includes Bash, Git, ripgrep and common command-line tools. Host toolchains and the optional emulated code-mode host are outside this package. Flatpak downloads the release archive from GitHub during installation and verifies it against the SHA-256 in the signed repository.
+
 ### Kopuz 1.2.0
 
 ```sh
@@ -53,7 +69,7 @@ These are community builds of [Lua](https://www.lua.org/) and [SQLite](https://w
 
 ## Build and contribute
 
-Run `make test` from a checkout with Docker and Make. This builds in a Debian container, checks download hashes, cross-compiles the terminal apps for RV64GC with the LP64D ABI, verifies the Kopuz dynamic dependencies and runs smoke tests under QEMU. It then exports a disposable signed repository and verifies a fresh OSTree pull. GitHub Actions runs the same command. No production signing material is needed.
+Run `make test` from a checkout with Docker and Make. This builds in a Debian container, checks download hashes, cross-compiles Lua and SQLite for RV64GC with the LP64D ABI, verifies the Codex and Kopuz dynamic dependencies and runs smoke tests under QEMU. It then exports a disposable signed repository and verifies a fresh OSTree pull. GitHub Actions runs the same command. No production signing material is needed.
 
 The Kopuz recipe downloads a [pinned bundle](https://github.com/temidaradev/riscv-flatpak/releases/tag/kopuz-893a214) containing the player, daemon, control utility and license notices. To rebuild it from source in a fresh checkout, use the [fork’s cross-build prerequisites](https://github.com/temidaradev/kopuz-riscv64/blob/893a21415e3dbd3adf77b5736f1a208ea0dd02e2/riscv64/README.md), Python 3.11+ and `SYSROOT=/absolute/path/to/sysroot scripts/kopuz-bundle`. The script prints the SHA-256 for the resulting archive. When updating Kopuz, publish the new bundle and pin its URL and digest in `apps/kopuz.sh`.
 

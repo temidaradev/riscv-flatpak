@@ -1,0 +1,32 @@
+#!/bin/bash
+# Assemble a Debian command-line environment without executing riscv64 postinst.
+set -euo pipefail
+base=/terminal
+mkdir -p "$base"/{debs/partial,platform/files,platform/export,root}
+touch "$base/status"
+cd "$base/debs"
+apt-get update
+apt-get -y --download-only --no-install-recommends \
+    -o APT::Architecture=riscv64 -o Dir::State::status="$base/status" \
+    -o Dir::Cache::archives="$base/debs" install \
+    bash dash bubblewrap coreutils diffutils findutils git grep gzip libc-bin libssl3t64 \
+    mawk ncurses-base ncurses-term patch ripgrep sed tar
+for deb in *.deb; do
+    dpkg-deb -x "$deb" "$base/root"
+    dpkg-deb --show --showformat='${Package} ${Version} ${Source}\n' "$deb" >> "$base/packages"
+done
+cd "$base"
+usr=platform/usr
+mv root/usr "$usr"
+mkdir -p "$usr/etc/ssl/certs"
+cp /etc/ssl/certs/ca-certificates.crt "$usr/etc/ssl/certs/"
+cp packages "$usr/share/doc/debian-packages"
+ln -sf dash "$usr/bin/sh"
+ln -sf mawk "$usr/bin/awk"
+# Limit the runtime to executable tools, shared libraries, terminfo and notices.
+rm -rf "$usr"/{sbin,share/{man,locale,info,bash-completion},lib/systemd}
+find "$usr" -type f -perm /6000 -exec chmod a-s {} +
+printf '[Runtime]\nname=io.github.temidaradev.Terminal\n' > platform/metadata
+for cmd in bash git rg bwrap tar gzip; do
+    qemu-riscv64 -L "$usr" "$usr/bin/$cmd" --version | head -1
+done

@@ -2,3 +2,4 @@
 !scripts/
 !scripts/desktop-runtime
 !scripts/platform.py
+!scripts/terminal-runtime

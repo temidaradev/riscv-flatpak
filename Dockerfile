@@ -13,3 +13,6 @@ COPY scripts/desktop-runtime /tmp/desktop-runtime
 RUN /tmp/desktop-runtime && rm -rf /desktop/debs /var/lib/apt/lists/*
 COPY scripts/platform.py /tmp/platform.py
 RUN python3 /tmp/platform.py
+
+COPY scripts/terminal-runtime /tmp/terminal-runtime
+RUN /tmp/terminal-runtime && rm -rf /terminal/debs /terminal/root /var/lib/apt/lists/*

@@ -37,6 +37,11 @@ SuggestRemoteName=riscv
 RuntimeRepo=https://temidaradev.github.io/riscv-flatpak/riscv.flatpakrepo
 """)
         args = {"lua": " -v", "sqlite3": " -version"}.get(cmd, "")
+        info = ""
+        if cmd == "codex":
+            info = ("<p>Experimental community build with separate sign-in. "
+                    "Flatpak blocks the nested sandbox for shell commands on VisionFive 2. "
+                    f'Use the <a href="{upstream}/blob/main/RISCV64.md">native CLI</a> for project work.</p>')
         entries.append(f"""<article data-kind="{kind}" data-name="{name}">
 <div class="top">{icon}<span class="tag">{kind}</span></div>
 <h2>{name} <small>{version}</small></h2>
@@ -51,9 +56,9 @@ RuntimeRepo=https://temidaradev.github.io/riscv-flatpak/riscv.flatpakrepo
 <p>Open the file with a Flatpak software center, or run these commands in a terminal.</p>
 <pre>flatpak remote-add --user --if-not-exists riscv https://temidaradev.github.io/riscv-flatpak/riscv.flatpakrepo
 flatpak install --user riscv {app_id}
-flatpak run {app_id}{args}</pre>
+flatpak run --user {app_id}{args}</pre>
 <button class="copy">Copy commands</button>
-</dialog></article>""")
+{info}</dialog></article>""")
 (site / "index.html").write_text(
     page.replace("{{apps}}", "\n".join(entries)).replace("{{key}}", escape(sys.argv[1]))
 )

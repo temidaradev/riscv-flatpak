@@ -38,7 +38,7 @@ app() {
     if [[ "$runtime" = io.github.temidaradev.Musl ]]; then
         riscv64-linux-gnu-strip "$dest"/bin/*
     fi
-    riscv64-linux-gnu-readelf -l "$dest/bin/$cmd" | grep -F "interpreter: $interpreter]"
+    riscv64-linux-gnu-readelf -l "${elf:-$dest/bin/$cmd}" | grep -F "interpreter: $interpreter]"
     cat > "$dest/../metadata" <<META
 [Application]
 name=$id

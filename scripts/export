@@ -23,6 +23,7 @@ gpg --export "$key" > /tmp/key.gpg
 export_args=(--gpg-sign="$key" --arch=riscv64 --no-update-summary)
 flatpak build-export "${export_args[@]}" --runtime "$repo" .build/runtime 1
 flatpak build-export "${export_args[@]}" --runtime "$repo" /desktop/platform 1
+flatpak build-export "${export_args[@]}" --runtime "$repo" /terminal/platform 1
 for app in .build/apps/*; do
     flatpak build-export "${export_args[@]}" --disable-sandbox "$repo" "$app" stable
 done
