@@ -13,6 +13,19 @@ flatpak remote-add --user --if-not-exists riscv https://temidaradev.github.io/ri
 flatpak remote-ls --user --app riscv
 ```
 
+### KDE Discover
+
+Add the remote from a terminal in the same Plasma session that runs Discover. Run `flatpak update --user --appstream riscv` to refresh the catalog. Reopen Discover and look for **RISC-V Flatpak** in Settings or search for Kopuz.
+
+For a dedicated riscv64 desktop image, you can point Discover's Home page at the [featured app list](https://temidaradev.github.io/riscv-flatpak/featured-riscv64.json). Set the following in `/usr/share/discover/featuredurlrc` in the Plasma root. This changes recommendations for all users of that image. It does not add a software source or install apps.
+
+```ini
+[Software]
+FeaturedListingURL=https://temidaradev.github.io/riscv-flatpak/featured-riscv64.json
+```
+
+The publisher generates the list from the same catalog as the web marketplace. Discover only shows items it can resolve through the configured backends.
+
 ### Kopuz 1.2.0
 
 ```sh

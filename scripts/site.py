@@ -1,5 +1,6 @@
 """Render the marketplace and signed-remote installation links from the build catalog."""
 import csv
+import json
 import shutil
 import sys
 from html import escape
@@ -11,8 +12,10 @@ repo = (site / "riscv.flatpakrepo").read_text().splitlines()
 url = next(line for line in repo if line.startswith("Url="))
 key = next(line for line in repo if line.startswith("GPGKey="))
 entries = []
+featured = []
 with open(".build/catalog.tsv") as catalog:
     for row in csv.reader(catalog, delimiter="\t"):
+        featured.append("appstream://" + row[0])
         app_id, cmd, version, summary, license_id, upstream = map(escape, row)
         name = app_id.rsplit(".", 1)[-1]
         app = Path(".build/apps") / name.lower() / "files"
@@ -54,3 +57,4 @@ flatpak run {app_id}{args}</pre>
 (site / "index.html").write_text(
     page.replace("{{apps}}", "\n".join(entries)).replace("{{key}}", escape(sys.argv[1]))
 )
+(site / "featured-riscv64.json").write_text(json.dumps(featured, indent=2) + "\n")
