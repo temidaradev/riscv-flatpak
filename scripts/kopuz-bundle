@@ -1,0 +1,46 @@
+#!/bin/bash
+# Build the input to the Flatpak recipe on a cross-build machine with a Debian sysroot.
+set -euo pipefail
+rev=893a21415e3dbd3adf77b5736f1a208ea0dd02e2
+mkdir -p .cache
+cache=$PWD/.cache
+if [[ ${1:-} != --pack-only ]]; then
+    : "${SYSROOT:?Set SYSROOT to an absolute riscv64 sysroot (see the fork at riscv64/README.md)}"
+    git clone https://github.com/temidaradev/kopuz-riscv64 "$cache/kopuz"
+    cd "$cache/kopuz"
+    git checkout --detach "$rev"
+    bash scripts/pin-frontend.sh --no-lock apps/kopuz
+    CARGO_PROFILE_RELEASE_LTO=false CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16 \
+        CARGO_PROFILE_RELEASE_OPT_LEVEL=2 riscv64/build.sh -j 8
+fi
+cd "$cache/kopuz"
+test "$(git rev-parse HEAD)" = "$rev"
+stage=$(mktemp -d)
+trap 'rm -rf "$stage"' EXIT
+cp target/riscv64gc-unknown-linux-gnu/release/{kopuz,kopuzd,kopuzctl} "$stage/"
+cp LICENSE data/moe.kopuz.kopuz.desktop apps/kopuz/assets/logo-128.png "$stage/"
+cp riscv64/vendor/gpui-pre-wgpu/LICENSE-APACHE "$stage/"
+echo "https://github.com/temidaradev/kopuz-riscv64/tree/$rev" > "$stage/SOURCE"
+python3 - "$stage" <<'PY'
+import gzip, os, sys, tomllib
+from pathlib import Path
+registry = Path(os.environ.get("CARGO_HOME", Path.home() / ".cargo")) / "registry/src"
+seen = set()
+with gzip.open(Path(sys.argv[1]) / "THIRD_PARTY.txt.gz", "wb") as out:
+    for lock in ("Cargo.lock", "apps/kopuz/Cargo.lock"):
+        for package in tomllib.loads(Path(lock).read_text())["package"]:
+            if "registry+" not in package.get("source", ""):
+                continue
+            name = package["name"] + "-" + package["version"]
+            if name in seen:
+                continue
+            seen.add(name)
+            for folder in sorted(registry.glob("index.crates.io-*/" + name)):
+                for notice in sorted(folder.iterdir()):
+                    if notice.name.upper().startswith(("LICENSE", "COPYING", "NOTICE")) and notice.is_file() and not notice.is_symlink():
+                        out.write(f"\n{name}/{notice.name}\n".encode() + notice.read_bytes())
+                break
+PY
+archive="$cache/kopuz-${rev:0:7}-riscv64.tar.gz"
+COPYFILE_DISABLE=1 tar -C "$stage" -czf "$archive" .
+shasum -a 256 "$archive"
