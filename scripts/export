@@ -29,11 +29,18 @@ if ! ostree --repo="$repo" rev-parse runtime/io.github.temidaradev.Desktop/riscv
 fi
 flatpak build-export "${export_args[@]}" --runtime "$repo" /desktop/platform 2
 flatpak build-export "${export_args[@]}" --runtime "$repo" /terminal/platform 1
+# Keep deltas for the runtimes and large bundled apps. Extra-data releases
+# contain only small launchers. Their binary downloads happen separately.
+delta_args=()
 for app in .build/apps/*; do
+    if grep -q '^\[Extra Data\]$' "$app/metadata"; then
+        id=$(sed -n '/^name=/{s/^name=//p;q;}' "$app/metadata")
+        delta_args+=("--static-delta-ignore-ref=$id")
+    fi
     flatpak build-export "${export_args[@]}" --disable-sandbox "$repo" "$app" stable
 done
 flatpak build-update-repo --title="RISC-V Flatpak" --gpg-sign="$key" \
-    --generate-static-deltas --prune "$repo"
+    --generate-static-deltas "${delta_args[@]}" --prune "$repo"
 ostree --repo="$repo" fsck
 flatpak remote-add --user --gpg-import=/tmp/key.gpg check "file://$repo"
 flatpak remote-ls --user --arch=riscv64 check --columns=ref
@@ -56,6 +63,21 @@ if [[ $1 = release ]]; then
     rm -rf "$repo/tmp" "$repo/.lock"
     cp signing-key.asc /tmp/site/
     touch /tmp/site/.nojekyll
-    rm -rf /site/repo
-    cp -R /tmp/site/. /site/
+    # A case-insensitive host volume may reject two different OSTree paths.
+    # Verify the complete copy before replacing the previous Pages checkout.
+    staged=$(mktemp -d /site/.staging.XXXXXXXX)
+    cleanup() {
+        if [[ -d $staged/previous && ! -e /site/repo ]]; then
+            mv "$staged/previous" /site/repo || return 1
+        fi
+        rm -rf "$staged"
+    }
+    trap cleanup EXIT
+    cp -R /tmp/site/. "$staged/"
+    diff -qr /tmp/site "$staged"
+    if [[ -d /site/repo ]]; then
+        mv /site/repo "$staged/previous"
+    fi
+    mv "$staged/repo" /site/repo
+    mv "$staged"/*.* "$staged/.nojekyll" /site/
 fi
