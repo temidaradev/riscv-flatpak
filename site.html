@@ -26,6 +26,8 @@ section{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 article,dialog{border:1px solid #dce4df;border-radius:18px;padding:26px;background:white;box-shadow:0 3px 7px #24383105}
 article{display:flex;flex-direction:column}article[hidden]{display:none}
 .icon,img{height:68px;width:68px;border-radius:16px}.top{align-items:flex-start}
+.command{display:grid;place-content:center;color:#fff;font:700 24px ui-monospace,monospace;letter-spacing:-1px}
+.command:before{content:">_";font-size:13px;line-height:16px;color:#b3f2dc}
 .tag{background:#eff5f1;color:#42695f;padding:5px 11px;border-radius:20px;font-size:12px;font-weight:600}
 h2{font-size:26px;letter-spacing:-1px;line-height:1.25;margin:22px 0 7px}small{font-size:13px;font-weight:500;color:#60716f;letter-spacing:0;margin-left:4px}
 article>p{margin-bottom:24px;font-size:15px}
@@ -57,7 +59,7 @@ pre{font:14px/1.75 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:any
 <main>
 <div class="intro"><div><span class="label">LINUX / RISCV64</span>
 <h1>App marketplace</h1>
-<p>Native apps for 64-bit RISC-V Linux, signed and ready to install.</p></div>
+<p>{{count}} signed community packages for 64-bit RISC-V Linux.</p></div>
 <svg viewBox="0 0 340 220" aria-hidden="true">
 <defs><pattern id="grid" width="26" height="15" patternUnits="userSpaceOnUse"><path d="m0 0 26 15M26 0 0 15" stroke="#347366" stroke-width=".65"/></pattern>
 <linearGradient id="chip" x2="1" y2="1"><stop stop-color="#beffc7"/><stop offset="1" stop-color="#48d69f"/></linearGradient>

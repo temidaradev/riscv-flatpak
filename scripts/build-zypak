@@ -1,0 +1,17 @@
+#!/bin/bash
+# Package the upstream Flatpak launcher used by Electron applications.
+set -euo pipefail
+dest=$1
+headers=/zypak-sysroot/usr
+lib=/desktop/platform/usr/lib/riscv64-linux-gnu
+export PKG_CONFIG_SYSROOT_DIR=/zypak-sysroot
+export PKG_CONFIG_LIBDIR=$headers/lib/riscv64-linux-gnu/pkgconfig:$headers/share/pkgconfig
+sed -i "s|ar rcs |riscv64-linux-gnu-ar rcs |" rules.mk
+sed -i 's/$(shell git describe --tags --dirty)/v2025.09/' Makefile
+make -s -j4 all CXX=riscv64-linux-gnu-g++ \
+    CXXFLAGS="-DZYPAK_RELEASE=\\\"v2025.09\\\" -std=c++20 -O2 -fstack-protector-strong -pthread -Inickle -Isrc -I$headers/include -I$headers/include/dbus-1.0 -I$headers/lib/riscv64-linux-gnu/dbus-1.0/include -Wl,-rpath-link,$lib" \
+    LIBSYSTEMD_LDLIBS="$lib/libsystemd.so.0" DBUS_LDLIBS="$lib/libdbus-1.so.3"
+install -Dm755 -t "$dest/bin" build/zypak-{helper,sandbox}
+install -Dm755 -t "$dest/lib" build/libzypak-*.so
+install -Dm644 LICENSE "$dest/share/licenses/zypak/LICENSE"
+install -Dm644 nickle/LICENSE "$dest/share/licenses/nickle/LICENSE"

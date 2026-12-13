@@ -1,4 +1,5 @@
 """Create the per-application catalog entry consumed by flatpak build-update-repo."""
+import configparser
 import gzip
 import sys
 import xml.etree.ElementTree as ET
@@ -12,7 +13,12 @@ component = ET.SubElement(tree, "component", type=kind)
 if desktop:
     ET.SubElement(component, "launchable", type="desktop-id").text = app_id + ".desktop"
     ET.SubElement(component, "icon", type="stock").text = app_id
-    ET.SubElement(ET.SubElement(component, "categories"), "category").text = "AudioVideo"
+    entry = configparser.ConfigParser(interpolation=None)
+    entry.read(Path(dest) / f"share/applications/{app_id}.desktop")
+    categories = ET.SubElement(component, "categories")
+    for category in entry["Desktop Entry"]["Categories"].split(";"):
+        if category:
+            ET.SubElement(categories, "category").text = category
 ET.SubElement(component, "id").text = app_id
 ET.SubElement(component, "metadata_license").text = "CC0-1.0"
 ET.SubElement(component, "project_license").text = license_id

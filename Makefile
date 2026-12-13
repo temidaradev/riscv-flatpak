@@ -1,6 +1,6 @@
 IMAGE = riscv-flatpak:local
 KEYDIR = $(HOME)/.local/share/riscv-flatpak/gnupg/private-keys-v1.d
-RUN = docker run --rm -v "$(CURDIR):/work:ro"
+RUN = docker run --rm --tmpfs /tmp:exec,size=3g -v "$(CURDIR):/work:ro"
 
 .PHONY: image build test sign
 image:

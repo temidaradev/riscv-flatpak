@@ -22,7 +22,12 @@ echo "Signing with $key"
 gpg --export "$key" > /tmp/key.gpg
 export_args=(--gpg-sign="$key" --arch=riscv64 --no-update-summary)
 flatpak build-export "${export_args[@]}" --runtime "$repo" .build/runtime 1
-flatpak build-export "${export_args[@]}" --runtime "$repo" /desktop/platform 1
+# Keep the installed Kopuz runtime intact. Give the new GTK stack its own
+# branch so even machines with Desktop/1 cached get the new install helpers.
+if ! ostree --repo="$repo" rev-parse runtime/io.github.temidaradev.Desktop/riscv64/1 >/dev/null 2>&1; then
+    flatpak build-export "${export_args[@]}" --runtime "$repo" /desktop/platform 1
+fi
+flatpak build-export "${export_args[@]}" --runtime "$repo" /desktop/platform 2
 flatpak build-export "${export_args[@]}" --runtime "$repo" /terminal/platform 1
 for app in .build/apps/*; do
     flatpak build-export "${export_args[@]}" --disable-sandbox "$repo" "$app" stable
@@ -46,6 +51,7 @@ Homepage=https://github.com/temidaradev/riscv-flatpak
 GPGKey=$(base64 -w0 /tmp/key.gpg)
 REPO
 python3 scripts/site.py "$key"
+python3 scripts/check-catalog.py /tmp/site
 if [[ $1 = release ]]; then
     rm -rf "$repo/tmp" "$repo/.lock"
     cp signing-key.asc /tmp/site/

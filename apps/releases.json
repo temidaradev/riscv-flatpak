@@ -1,0 +1,290 @@
+[
+  {
+    "name": "ripgrep",
+    "command": "rg",
+    "version": "16.0.0",
+    "summary": "Search text and source files with regular expressions",
+    "license": "MIT",
+    "date": "2026-11-22",
+    "url": "https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep-16.0.0-riscv64gc-unknown-linux-gnu.tar.gz",
+    "sha256": "fb151edb904ee874346678ef5bc6985dbb042230d3e2531091d9e4dcafb68e5f",
+    "binary": "rg",
+    "strip": 1
+  },
+  {
+    "name": "BIMCraft",
+    "command": "bimcraft",
+    "version": "1.0.0-pre.1",
+    "summary": "Design buildings and edit architectural models",
+    "license": "Apache-2.0",
+    "date": "2026-12-09",
+    "url": "https://github.com/IPedrax/BIMCraft/releases/download/v1.0.0-pre.1/bimcraft-1.0.0-pre.1-linux-riscv64.tar.gz",
+    "sha256": "631266fd5c235f42fe95d9d61e09f906a302332a4d60d2941bee1867af4840fa",
+    "binary": "bin/bimcraft",
+    "category": "Graphics",
+    "strip": 1
+  },
+  {
+    "name": "NoteCraft",
+    "command": "notecraft",
+    "version": "0.2.0",
+    "summary": "Organize notebooks, write notes and draw with ink",
+    "license": "Apache-2.0",
+    "date": "2026-11-08",
+    "url": "https://github.com/Ideademic/NoteCraft/releases/download/v0.2.0/notecraft-0.2.0-linux-riscv64.tar.gz",
+    "sha256": "05231629db06a716c45b1efd22fe794a008b9958d1543773522ae0ca12b4693b",
+    "binary": "bin/notecraft",
+    "category": "Office",
+    "strip": 1
+  },
+  {
+    "name": "VSCodium",
+    "command": "codium",
+    "version": "1.143.17232",
+    "summary": "Edit code with the community build of VS Code",
+    "license": "MIT",
+    "date": "2026-10-28",
+    "url": "https://github.com/VSCodium/vscodium/releases/download/1.143.17232/VSCodium-linux-riscv64-1.143.17232.tar.gz",
+    "sha256": "afee6330c093e80477a2495acb33926dd3579014a5e6728ab72f031d8c33ed81",
+    "binary": "codium",
+    "category": "Development",
+    "permissions": [
+      "network"
+    ]
+  },
+  {
+    "name": "MailCraft",
+    "command": "mailcraft",
+    "version": "0.45.0",
+    "summary": "Read and organize email in a desktop client",
+    "license": "Apache-2.0",
+    "date": "2026-12-05",
+    "url": "https://github.com/ZIDAN44/mailcraft/releases/download/v0.45.0/mailcraft-0.45.0-linux-riscv64.tar.gz",
+    "sha256": "3e4f3780478d62e927579caa9a076e92776054332dce01eb2884a50fe951d5d9",
+    "binary": "bin/mailcraft",
+    "category": "Network",
+    "permissions": [
+      "network"
+    ],
+    "strip": 1
+  },
+  {
+    "name": "zoxide",
+    "command": "zoxide",
+    "version": "0.11.0",
+    "summary": "Track frequently visited directories and query their paths",
+    "license": "MIT",
+    "date": "2026-12-03",
+    "url": "https://github.com/ajeetdsouza/zoxide/releases/download/v0.11.0/zoxide-0.11.0-riscv64gc-unknown-linux-musl.tar.gz",
+    "sha256": "d09e9c173d1b022ca657ae2b7a8cb69abc5b075d4b0ceb8f208827c82c6da01f",
+    "binary": "zoxide"
+  },
+  {
+    "name": "dust",
+    "command": "dust",
+    "version": "1.2.8",
+    "summary": "See which directories take up the most space",
+    "license": "Apache-2.0",
+    "date": "2026-11-25",
+    "url": "https://github.com/bootandy/dust/releases/download/v1.2.8/dust-v1.2.8-riscv64gc-unknown-linux-gnu.tar.gz",
+    "sha256": "105774b7e3d555937bcfdc1808122d9995e78fc9072d05f57671b9041ea20914",
+    "binary": "dust",
+    "strip": 1
+  },
+  {
+    "name": "Fastfetch",
+    "command": "fastfetch",
+    "version": "2.72.0",
+    "summary": "Show system information visible to the sandbox",
+    "license": "MIT",
+    "date": "2026-11-28",
+    "url": "https://github.com/fastfetch-cli/fastfetch/releases/download/2.72.0/fastfetch-linux-riscv64.tar.gz",
+    "sha256": "5075d7338bf079fe9b21a843020e5abfae9087b453b34370a4db3b792099c93b",
+    "binary": "usr/bin/fastfetch",
+    "strip": 1
+  },
+  {
+    "name": "RITMO",
+    "command": "ritmo",
+    "version": "2.8",
+    "summary": "Compose Atari POKEY music in a Qt tracker",
+    "license": "GPL-3.0-only",
+    "date": "2026-11-12",
+    "url": "https://github.com/gianlucarenzi/RITMO-Music-Tracker/releases/download/v2.8/Ritmo-Linux-riscv64-2.8.tar.gz",
+    "sha256": "e5ae7a4c41245743a08a2281cdb27a877e7d7ac0667298dd2ae234a0f9fd47b3",
+    "binary": "ritmo.bin",
+    "category": "AudioVideo",
+    "permissions": [
+      "audio"
+    ],
+    "strip": 1
+  },
+  {
+    "name": "Task",
+    "command": "task",
+    "version": "3.55.0",
+    "summary": "Run project automation from a Taskfile",
+    "license": "MIT",
+    "date": "2026-12-01",
+    "url": "https://github.com/go-task/task/releases/download/v3.55.0/task_linux_riscv64.tar.gz",
+    "sha256": "c09c0ab55ab274972473fa92052b0f67030ae326f1bb785ceefc38a116691988",
+    "binary": "task"
+  },
+  {
+    "name": "jq",
+    "command": "jq",
+    "version": "1.8.2",
+    "summary": "Query and transform JSON from standard input",
+    "license": "MIT",
+    "date": "2026-06-20",
+    "url": "https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-linux-riscv64",
+    "sha256": "a96e5a78a7b2c5a0575bc2a10dda4b20d84efd8c02c8806539ee5f5e57603e8d",
+    "binary": "jq"
+  },
+  {
+    "name": "fzf",
+    "command": "fzf",
+    "version": "0.75.0",
+    "summary": "Filter lists with interactive fuzzy search",
+    "license": "MIT",
+    "date": "2026-11-07",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.75.0/fzf-0.75.0-linux_riscv64.tar.gz",
+    "sha256": "b4881a9c4feef7bfafcca3014b29717b4776499d6d626b2b729581800f949897",
+    "binary": "fzf"
+  },
+  {
+    "name": "riscfetch",
+    "command": "riscfetch",
+    "version": "2.5.0",
+    "summary": "Inspect the RISC-V CPU features visible to the sandbox",
+    "license": "MIT",
+    "date": "2026-09-17",
+    "url": "https://github.com/kako-jun/riscfetch/releases/download/v2.5.0/riscfetch-linux-riscv64",
+    "sha256": "30db7e76a2e9911496df529b35b41ca24877a9f926c938da8438853bd0760efd",
+    "binary": "riscfetch"
+  },
+  {
+    "name": "yq",
+    "command": "yq",
+    "version": "4.55.1",
+    "summary": "Read and transform YAML, JSON, XML and CSV",
+    "license": "MIT",
+    "date": "2026-12-13",
+    "url": "https://github.com/mikefarah/yq/releases/download/v4.55.1/yq_linux_riscv64.tar.gz",
+    "sha256": "12d53dc9361d470d6f254a357a07fa7794dcee37b27150926ff61867387cd62d",
+    "binary": "yq_linux_riscv64"
+  },
+  {
+    "name": "Strix",
+    "command": "strix",
+    "version": "0.30.0",
+    "summary": "Write engineering documents with live calculations",
+    "license": "Apache-2.0",
+    "date": "2026-11-26",
+    "url": "https://github.com/nabre/strix/releases/download/v0.30.0/strix-0.30.0-linux-riscv64.tar.gz",
+    "sha256": "f6947819fa5becbd3aac45df1b6d32b651d320c8f1bc640a1a780f915903981a",
+    "binary": "bin/strix",
+    "category": "Office",
+    "strip": 1
+  },
+  {
+    "name": "Nushell",
+    "command": "nu",
+    "version": "0.117.0",
+    "summary": "Explore and transform structured data in a shell",
+    "license": "MIT",
+    "date": "2026-11-10",
+    "url": "https://github.com/nushell/nushell/releases/download/0.117.0/nu-0.117.0-riscv64gc-unknown-linux-gnu.tar.gz",
+    "sha256": "0fbf1053cc9d9e7563f46b2c871531280bc977214dc9164457fadc2de6cd0ba5",
+    "binary": "nu",
+    "strip": 1
+  },
+  {
+    "name": "RustDesk",
+    "command": "rustdesk",
+    "version": "1.5.5",
+    "summary": "Connect to remote desktops as a client",
+    "license": "AGPL-3.0-only",
+    "date": "2026-12-08",
+    "url": "https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-riscv64.deb",
+    "sha256": "5f0ca27c99ce0832e4fa0ea1953eeadaa48a79ab92f605857244ebd352e4e1a0",
+    "binary": "usr/share/rustdesk/rustdesk",
+    "category": "Network",
+    "permissions": [
+      "network",
+      "audio"
+    ]
+  },
+  {
+    "name": "croc",
+    "command": "croc",
+    "version": "11.7.2",
+    "summary": "Transfer files from the command line",
+    "license": "MIT",
+    "date": "2026-12-07",
+    "url": "https://github.com/schollz/croc/releases/download/v11.7.2/croc_v11.7.2_Linux-RISCV64.tar.gz",
+    "sha256": "51a5bb6aaf7558da3ee35a41f3ca6e2fd27262502ecc880cb527b27cd702b622",
+    "binary": "croc",
+    "permissions": [
+      "network"
+    ]
+  },
+  {
+    "name": "Starship",
+    "command": "starship",
+    "version": "1.28.0",
+    "summary": "Render a customizable shell prompt",
+    "license": "ISC",
+    "date": "2026-12-06",
+    "url": "https://github.com/starship/starship/releases/download/v1.28.0/starship-riscv64gc-unknown-linux-musl.tar.gz",
+    "sha256": "ece15e808104475f90016f9c85550a92fffa837d55f829333f7125594517da98",
+    "binary": "starship"
+  },
+  {
+    "name": "ArtCraft",
+    "command": "artcraft",
+    "version": "0.41.1",
+    "summary": "Create graphics and edit visual projects",
+    "license": "Apache-2.0",
+    "date": "2026-11-07",
+    "url": "https://github.com/storytold/artcraft/releases/download/artcraft-v0.41.1/artcraft-0.41.1-linux-riscv64.tar.gz",
+    "sha256": "d32edc5ac3320f6789154fcd89552f0650d6d396c8cb576d1197d1e11bbc0745",
+    "binary": "bin/artcraft",
+    "category": "Graphics",
+    "permissions": [
+      "network"
+    ],
+    "strip": 1
+  },
+  {
+    "name": "SoundCraft",
+    "command": "soundcraft",
+    "version": "0.21.0",
+    "summary": "Record and mix multitrack audio",
+    "license": "Apache-2.0",
+    "date": "2026-11-29",
+    "url": "https://github.com/storytold/soundcraft/releases/download/v0.21.0/soundcraft-0.21.0-linux-riscv64.tar.gz",
+    "sha256": "21a785bc8a4166a5d137f3c1b6974e0a0f14e858b0c12cdba691bc23d7637abd",
+    "binary": "bin/soundcraft",
+    "category": "AudioVideo",
+    "permissions": [
+      "audio"
+    ],
+    "strip": 1
+  },
+  {
+    "name": "Syncthing",
+    "command": "syncthing",
+    "version": "2.2.0",
+    "summary": "Synchronize folders between devices using a local web interface",
+    "license": "MPL-2.0",
+    "date": "2026-12-08",
+    "url": "https://github.com/syncthing/syncthing/releases/download/v2.2.0/syncthing-linux-riscv64-v2.2.0.tar.gz",
+    "sha256": "32fdb6585038e7f56bd6211888a1a160fa120c0ba89ccd2a2e20bc7b0f22cc66",
+    "binary": "syncthing",
+    "permissions": [
+      "network"
+    ],
+    "strip": 1
+  }
+]

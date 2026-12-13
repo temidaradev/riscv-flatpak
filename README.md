@@ -1,6 +1,6 @@
 # RISC-V Flatpak
 
-An independent Flatpak remote for Linux on riscv64. Browse the [app marketplace](https://temidaradev.github.io/riscv-flatpak/) to install a desktop player or terminal tools. Each listing offers a Flatpak reference file and terminal commands.
+An independent Flatpak remote for Linux on riscv64. Browse the [app marketplace](https://temidaradev.github.io/riscv-flatpak/) to install desktop and terminal applications. Each listing offers a Flatpak reference file and terminal commands.
 
 The public key in [signing-key.asc](signing-key.asc) has fingerprint `DFF5 4ABE 7757 630D D185 B4FA 53A2 F0E2 2F9C E5D8`.
 
@@ -25,6 +25,40 @@ FeaturedListingURL=https://temidaradev.github.io/riscv-flatpak/featured-riscv64.
 ```
 
 The publisher generates the list from the same catalog as the web marketplace. Discover only shows items it can resolve through the configured backends.
+
+### GitHub release packages
+
+The [release catalog](apps/releases.json) lists pinned Linux riscv64 builds. Select **Desktop** or **Terminal** in the marketplace. The terminal apps run in a shell and have no graphical launcher.
+
+| Type | Packages |
+| --- | --- |
+| Editors and productivity | VSCodium, NoteCraft, Strix, MailCraft |
+| Creative tools | ArtCraft, BIMCraft (prerelease), RITMO, SoundCraft |
+| Desktop connections | RustDesk (client) |
+| Search and storage | ripgrep, fzf, dust, zoxide |
+| Data and automation | jq, yq, Task, Nushell, Starship |
+| System information | Fastfetch, riscfetch |
+| Transfers and sync | croc, Syncthing |
+
+For example, install jq and filter a JSON document.
+
+```sh
+flatpak install --user riscv io.github.temidaradev.jq
+printf '%s\n' '{"arch":"riscv64"}' | flatpak run --user io.github.temidaradev.jq -r .arch
+```
+
+The new packages have no general home directory access. To search a project, open its folder in a terminal and grant read-only access for one run.
+
+```sh
+flatpak install --user riscv io.github.temidaradev.ripgrep
+flatpak run --user --filesystem="$PWD:ro" --cwd="$PWD" io.github.temidaradev.ripgrep 'TODO' .
+```
+
+The tools see the Flatpak environment. Shell integrations do not modify your host shell. Fastfetch and riscfetch may report limited hardware information. Syncthing starts its local web interface at `http://127.0.0.1:8384` by default. RustDesk has no host service or unattended access configured.
+
+Desktop support is experimental. GPU drivers, display servers, sound, file pickers and portals vary across RISC-V systems. VSCodium uses Zypak to start Electron through Flatpak. The main executable and its linked libraries are checked during packaging. That check does not cover full GUI sessions, audio, account sign-in or remote connections.
+
+Flatpak downloads each upstream archive during installation. The signed metadata pins its URL, size and SHA-256. Downloads require access to GitHub Releases. If upstream removes a file or replaces its contents, installation will fail until the recipe is updated. The new desktop packages use branch 2 of the Desktop runtime. Existing Kopuz installs keep branch 1.
 
 ### Codex CLI 0.177.3
 
@@ -75,7 +109,9 @@ The Kopuz recipe downloads a [pinned bundle](https://github.com/temidaradev/risc
 
 The desktop runtime is assembled from Debian trixie riscv64 packages. Its package version manifest and copyright files are in `/usr/share/doc` inside the sandbox. Refresh Docker's cached packages before a runtime update with `docker build --pull --no-cache -t riscv-flatpak:local .`.
 
-To add a command-line app, copy a recipe from [apps](apps/) and open a pull request.
+For an upstream Linux release, update `apps/releases.json` and check the release hash, architecture, executable path, permissions and license notices. The build runs the same unpack commands used by Flatpak, checks the RISC-V ABI, and runs version probes where supported. It checks the dynamic loader for applications that require a display even for `--version`. Package-specific behavior is in `scripts/releases.py`. Run `make test` to verify the signed test repository, catalog entries, references and Discover list.
+
+To build a command-line app from source, copy a recipe from [apps](apps/) and open a pull request.
 
 1. Pin the source URL and SHA-256 with `fetch`. Review upstream redistribution terms and install required notices under `$dest/share/licenses`.
 2. Compile with `"$CC"` and install executable RISC-V ELF files under `$dest/bin`. This runtime contains musl only. Programs needing more libraries must package them, or use a new runtime. Flathub apps and binaries made for other architectures require separate porting work.
