@@ -26,6 +26,8 @@ section{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 article,dialog{border:1px solid #dce4df;border-radius:18px;padding:26px;background:white;box-shadow:0 3px 7px #24383105}
 article{display:flex;flex-direction:column}article[hidden]{display:none}
 .icon,img{height:68px;width:68px;border-radius:16px}.top{align-items:flex-start}
+.command{display:grid;place-content:center;color:#fff;font:700 24px ui-monospace,monospace;letter-spacing:-1px}
+.command:before{content:">_";font-size:13px;line-height:16px;color:#b3f2dc}
 .tag{background:#eff5f1;color:#42695f;padding:5px 11px;border-radius:20px;font-size:12px;font-weight:600}
 h2{font-size:26px;letter-spacing:-1px;line-height:1.25;margin:22px 0 7px}small{font-size:13px;font-weight:500;color:#60716f;letter-spacing:0;margin-left:4px}
 article>p{margin-bottom:24px;font-size:15px}
@@ -57,7 +59,7 @@ pre{font:14px/1.75 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:any
 <main>
 <div class="intro"><div><span class="label">LINUX / RISCV64</span>
 <h1>App marketplace</h1>
-<p>Native apps for 64-bit RISC-V Linux, signed and ready to install.</p></div>
+<p>26 signed community packages for 64-bit RISC-V Linux.</p></div>
 <svg viewBox="0 0 340 220" aria-hidden="true">
 <defs><pattern id="grid" width="26" height="15" patternUnits="userSpaceOnUse"><path d="m0 0 26 15M26 0 0 15" stroke="#347366" stroke-width=".65"/></pattern>
 <linearGradient id="chip" x2="1" y2="1"><stop stop-color="#beffc7"/><stop offset="1" stop-color="#48d69f"/></linearGradient>
@@ -73,7 +75,41 @@ pre{font:14px/1.75 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:any
 <button aria-pressed="true">All apps</button><button aria-pressed="false">Desktop</button><button aria-pressed="false">Terminal</button></div>
 <label><svg width="18" height="18" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><circle cx="7" cy="7" r="6"/><path d="m12 12 5 5"/></svg>
 <input type="search" aria-label="Search apps" placeholder="Search apps"></label></div>
-<section aria-label="Available apps"><article data-kind="Terminal" data-name="Codex">
+<section aria-label="Available apps"><article data-kind="Desktop" data-name="ArtCraft artcraft">
+<div class="top"><img src="io.github.temidaradev.ArtCraft.png" alt="" width="68" height="68"><span class="tag">Desktop</span></div>
+<h2>ArtCraft <small>0.41.1</small></h2>
+<p>Create graphics and edit visual projects.</p>
+<div class="actions"><button class="install" data-dialog="install-artcraft">Install <span>↓</span></button>
+<a href="https://github.com/storytold/artcraft">Project ↗</a></div>
+<dialog id="install-artcraft" aria-label="Install ArtCraft">
+<button class="close" aria-label="Close">×</button>
+<h2>Install ArtCraft</h2>
+<p>Desktop · 0.41.1 · Apache-2.0</p>
+<a class="download" href="io.github.temidaradev.ArtCraft.flatpakref" download>Download .flatpakref ↓</a>
+<p>Open the file with a Flatpak software center, or run these commands in a terminal.</p>
+<pre>flatpak remote-add --user --if-not-exists riscv https://temidaradev.github.io/riscv-flatpak/riscv.flatpakrepo
+flatpak install --user riscv io.github.temidaradev.ArtCraft
+flatpak run --user io.github.temidaradev.ArtCraft</pre>
+<button class="copy">Copy commands</button>
+<p>Community package. Flatpak downloads the upstream release and verifies its checksum. Your home directory stays private.</p><p>Experimental desktop build. Graphics and audio support vary by board.</p></dialog></article>
+<article data-kind="Desktop" data-name="BIMCraft bimcraft">
+<div class="top"><img src="io.github.temidaradev.BIMCraft.png" alt="" width="68" height="68"><span class="tag">Desktop</span></div>
+<h2>BIMCraft <small>1.0.0-pre.1</small></h2>
+<p>Design buildings and edit architectural models.</p>
+<div class="actions"><button class="install" data-dialog="install-bimcraft">Install <span>↓</span></button>
+<a href="https://github.com/IPedrax/BIMCraft">Project ↗</a></div>
+<dialog id="install-bimcraft" aria-label="Install BIMCraft">
+<button class="close" aria-label="Close">×</button>
+<h2>Install BIMCraft</h2>
+<p>Desktop · 1.0.0-pre.1 · Apache-2.0</p>
+<a class="download" href="io.github.temidaradev.BIMCraft.flatpakref" download>Download .flatpakref ↓</a>
+<p>Open the file with a Flatpak software center, or run these commands in a terminal.</p>
+<pre>flatpak remote-add --user --if-not-exists riscv https://temidaradev.github.io/riscv-flatpak/riscv.flatpakrepo
+flatpak install --user riscv io.github.temidaradev.BIMCraft
+flatpak run --user io.github.temidaradev.BIMCraft</pre>
+<button class="copy">Copy commands</button>
+<p>Community package. Flatpak downloads the upstream release and verifies its checksum. Your home directory stays private.</p><p>Experimental desktop build. Graphics and audio support vary by board.</p></dialog></article>
+<article data-kind="Terminal" data-name="Codex codex">
 <div class="top"><svg class="icon" aria-hidden="true"><use href="#codex"/></svg><span class="tag">Terminal</span></div>
 <h2>Codex <small>0.177.3</small></h2>
 <p>OpenAI Codex CLI for terminal chat (nested shell sandbox unavailable).</p>
@@ -90,7 +126,92 @@ flatpak install --user riscv io.github.temidaradev.Codex
 flatpak run --user io.github.temidaradev.Codex</pre>
 <button class="copy">Copy commands</button>
 <p>Experimental community build with separate sign-in. Flatpak blocks the nested sandbox for shell commands on VisionFive 2. Use the <a href="https://github.com/temidaradev/codex-riscv64/blob/main/RISCV64.md">native CLI</a> for project work.</p></dialog></article>
-<article data-kind="Desktop" data-name="Kopuz">
+<article data-kind="Terminal" data-name="croc croc">
+<div class="top"><span class="icon command" style="background:#584179" aria-hidden="true">cro</span><span class="tag">Terminal</span></div>
+<h2>croc <small>11.7.2</small></h2>
+<p>Transfer files from the command line.</p>
+<div class="actions"><button class="install" data-dialog="install-croc">Install <span>↓</span></button>
+<a href="https://github.com/schollz/croc">Project ↗</a></div>
+<dialog id="install-croc" aria-label="Install croc">
+<button class="close" aria-label="Close">×</button>
+<h2>Install croc</h2>
+<p>Terminal · 11.7.2 · MIT</p>
+<a class="download" href="io.github.temidaradev.croc.flatpakref" download>Download .flatpakref ↓</a>
+<p>Open the file with a Flatpak software center, or run these commands in a terminal.</p>
+<pre>flatpak remote-add --user --if-not-exists riscv https://temidaradev.github.io/riscv-flatpak/riscv.flatpakrepo
+flatpak install --user riscv io.github.temidaradev.croc
+flatpak run --user io.github.temidaradev.croc --version</pre>
+<button class="copy">Copy commands</button>
+<p>Community package. Flatpak downloads the upstream release and verifies its checksum. Your home directory stays private.</p><p>For file access, run this inside a project folder you want to share.</p><pre>flatpak run --user --filesystem="$PWD" --cwd="$PWD" io.github.temidaradev.croc</pre></dialog></article>
+<article data-kind="Terminal" data-name="dust dust">
+<div class="top"><span class="icon command" style="background:#185944" aria-hidden="true">dus</span><span class="tag">Terminal</span></div>
+<h2>dust <small>1.2.8</small></h2>
+<p>See which directories take up the most space.</p>
+<div class="actions"><button class="install" data-dialog="install-dust">Install <span>↓</span></button>
+<a href="https://github.com/bootandy/dust">Project ↗</a></div>
+<dialog id="install-dust" aria-label="Install dust">
+<button class="close" aria-label="Close">×</button>
+<h2>Install dust</h2>
+<p>Terminal · 1.2.8 · Apache-2.0</p>
+<a class="download" href="io.github.temidaradev.dust.flatpakref" download>Download .flatpakref ↓</a>
+<p>Open the file with a Flatpak software center, or run these commands in a terminal.</p>
+<pre>flatpak remote-add --user --if-not-exists riscv https://temidaradev.github.io/riscv-flatpak/riscv.flatpakrepo
+flatpak install --user riscv io.github.temidaradev.dust
+flatpak run --user io.github.temidaradev.dust --version</pre>
+<button class="copy">Copy commands</button>
+<p>Community package. Flatpak downloads the upstream release and verifies its checksum. Your home directory stays private.</p><p>For file access, run this inside a project folder you want to share.</p><pre>flatpak run --user --filesystem="$PWD" --cwd="$PWD" io.github.temidaradev.dust</pre></dialog></article>
+<article data-kind="Terminal" data-name="Fastfetch fastfetch">
+<div class="top"><span class="icon command" style="background:#185944" aria-hidden="true">fas</span><span class="tag">Terminal</span></div>
+<h2>Fastfetch <small>2.72.0</small></h2>
+<p>Show system information visible to the sandbox.</p>
+<div class="actions"><button class="install" data-dialog="install-fastfetch">Install <span>↓</span></button>
+<a href="https://github.com/fastfetch-cli/fastfetch">Project ↗</a></div>
+<dialog id="install-fastfetch" aria-label="Install Fastfetch">
+<button class="close" aria-label="Close">×</button>
+<h2>Install Fastfetch</h2>
+<p>Terminal · 2.72.0 · MIT</p>
+<a class="download" href="io.github.temidaradev.Fastfetch.flatpakref" download>Download .flatpakref ↓</a>
+<p>Open the file with a Flatpak software center, or run these commands in a terminal.</p>
+<pre>flatpak remote-add --user --if-not-exists riscv https://temidaradev.github.io/riscv-flatpak/riscv.flatpakrepo
+flatpak install --user riscv io.github.temidaradev.Fastfetch
+flatpak run --user io.github.temidaradev.Fastfetch --version</pre>
+<button class="copy">Copy commands</button>
+<p>Community package. Flatpak downloads the upstream release and verifies its checksum. Your home directory stays private.</p></dialog></article>
+<article data-kind="Terminal" data-name="fzf fzf">
+<div class="top"><span class="icon command" style="background:#77411e" aria-hidden="true">fzf</span><span class="tag">Terminal</span></div>
+<h2>fzf <small>0.75.0</small></h2>
+<p>Filter lists with interactive fuzzy search.</p>
+<div class="actions"><button class="install" data-dialog="install-fzf">Install <span>↓</span></button>
+<a href="https://github.com/junegunn/fzf">Project ↗</a></div>
+<dialog id="install-fzf" aria-label="Install fzf">
+<button class="close" aria-label="Close">×</button>
+<h2>Install fzf</h2>
+<p>Terminal · 0.75.0 · MIT</p>
+<a class="download" href="io.github.temidaradev.fzf.flatpakref" download>Download .flatpakref ↓</a>
+<p>Open the file with a Flatpak software center, or run these commands in a terminal.</p>
+<pre>flatpak remote-add --user --if-not-exists riscv https://temidaradev.github.io/riscv-flatpak/riscv.flatpakrepo
+flatpak install --user riscv io.github.temidaradev.fzf
+flatpak run --user io.github.temidaradev.fzf --version</pre>
+<button class="copy">Copy commands</button>
+<p>Community package. Flatpak downloads the upstream release and verifies its checksum. Your home directory stays private.</p></dialog></article>
+<article data-kind="Terminal" data-name="jq jq">
+<div class="top"><span class="icon command" style="background:#584179" aria-hidden="true">jq</span><span class="tag">Terminal</span></div>
+<h2>jq <small>1.8.2</small></h2>
+<p>Query and transform JSON from standard input.</p>
+<div class="actions"><button class="install" data-dialog="install-jq">Install <span>↓</span></button>
+<a href="https://github.com/jqlang/jq">Project ↗</a></div>
+<dialog id="install-jq" aria-label="Install jq">
+<button class="close" aria-label="Close">×</button>
+<h2>Install jq</h2>
+<p>Terminal · 1.8.2 · MIT</p>
+<a class="download" href="io.github.temidaradev.jq.flatpakref" download>Download .flatpakref ↓</a>
+<p>Open the file with a Flatpak software center, or run these commands in a terminal.</p>
+<pre>flatpak remote-add --user --if-not-exists riscv https://temidaradev.github.io/riscv-flatpak/riscv.flatpakrepo
+flatpak install --user riscv io.github.temidaradev.jq
+flatpak run --user io.github.temidaradev.jq --version</pre>
+<button class="copy">Copy commands</button>
+<p>Community package. Flatpak downloads the upstream release and verifies its checksum. Your home directory stays private.</p></dialog></article>
+<article data-kind="Desktop" data-name="Kopuz kopuz">
 <div class="top"><img src="io.github.temidaradev.Kopuz.png" alt="" width="68" height="68"><span class="tag">Desktop</span></div>
 <h2>Kopuz <small>1.2.0</small></h2>
 <p>Browse your music library and play local or streamed tracks.</p>
@@ -107,7 +228,7 @@ flatpak install --user riscv io.github.temidaradev.Kopuz
 flatpak run --user io.github.temidaradev.Kopuz</pre>
 <button class="copy">Copy commands</button>
 </dialog></article>
-<article data-kind="Terminal" data-name="Lua">
+<article data-kind="Terminal" data-name="Lua lua">
 <div class="top"><svg class="icon" aria-hidden="true"><use href="#lua"/></svg><span class="tag">Terminal</span></div>
 <h2>Lua <small>5.5.1</small></h2>
 <p>Run Lua scripts and compile bytecode.</p>
@@ -124,7 +245,143 @@ flatpak install --user riscv io.github.temidaradev.Lua
 flatpak run --user io.github.temidaradev.Lua -v</pre>
 <button class="copy">Copy commands</button>
 </dialog></article>
-<article data-kind="Terminal" data-name="SQLite">
+<article data-kind="Desktop" data-name="MailCraft mailcraft">
+<div class="top"><img src="io.github.temidaradev.MailCraft.png" alt="" width="68" height="68"><span class="tag">Desktop</span></div>
+<h2>MailCraft <small>0.45.0</small></h2>
+<p>Read and organize email in a desktop client.</p>
+<div class="actions"><button class="install" data-dialog="install-mailcraft">Install <span>↓</span></button>
+<a href="https://github.com/ZIDAN44/mailcraft">Project ↗</a></div>
+<dialog id="install-mailcraft" aria-label="Install MailCraft">
+<button class="close" aria-label="Close">×</button>
+<h2>Install MailCraft</h2>
+<p>Desktop · 0.45.0 · Apache-2.0</p>
+<a class="download" href="io.github.temidaradev.MailCraft.flatpakref" download>Download .flatpakref ↓</a>
+<p>Open the file with a Flatpak software center, or run these commands in a terminal.</p>
+<pre>flatpak remote-add --user --if-not-exists riscv https://temidaradev.github.io/riscv-flatpak/riscv.flatpakrepo
+flatpak install --user riscv io.github.temidaradev.MailCraft
+flatpak run --user io.github.temidaradev.MailCraft</pre>
+<button class="copy">Copy commands</button>
+<p>Community package. Flatpak downloads the upstream release and verifies its checksum. Your home directory stays private.</p><p>Experimental desktop build. Graphics and audio support vary by board.</p></dialog></article>
+<article data-kind="Desktop" data-name="NoteCraft notecraft">
+<div class="top"><img src="io.github.temidaradev.NoteCraft.png" alt="" width="68" height="68"><span class="tag">Desktop</span></div>
+<h2>NoteCraft <small>0.2.0</small></h2>
+<p>Organize notebooks, write notes and draw with ink.</p>
+<div class="actions"><button class="install" data-dialog="install-notecraft">Install <span>↓</span></button>
+<a href="https://github.com/Ideademic/NoteCraft">Project ↗</a></div>
+<dialog id="install-notecraft" aria-label="Install NoteCraft">
+<button class="close" aria-label="Close">×</button>
+<h2>Install NoteCraft</h2>
+<p>Desktop · 0.2.0 · Apache-2.0</p>
+<a class="download" href="io.github.temidaradev.NoteCraft.flatpakref" download>Download .flatpakref ↓</a>
+<p>Open the file with a Flatpak software center, or run these commands in a terminal.</p>
+<pre>flatpak remote-add --user --if-not-exists riscv https://temidaradev.github.io/riscv-flatpak/riscv.flatpakrepo
+flatpak install --user riscv io.github.temidaradev.NoteCraft
+flatpak run --user io.github.temidaradev.NoteCraft</pre>
+<button class="copy">Copy commands</button>
+<p>Community package. Flatpak downloads the upstream release and verifies its checksum. Your home directory stays private.</p><p>Experimental desktop build. Graphics and audio support vary by board.</p></dialog></article>
+<article data-kind="Terminal" data-name="Nushell nu">
+<div class="top"><span class="icon command" style="background:#235168" aria-hidden="true">nu</span><span class="tag">Terminal</span></div>
+<h2>Nushell <small>0.117.0</small></h2>
+<p>Explore and transform structured data in a shell.</p>
+<div class="actions"><button class="install" data-dialog="install-nu">Install <span>↓</span></button>
+<a href="https://github.com/nushell/nushell">Project ↗</a></div>
+<dialog id="install-nu" aria-label="Install Nushell">
+<button class="close" aria-label="Close">×</button>
+<h2>Install Nushell</h2>
+<p>Terminal · 0.117.0 · MIT</p>
+<a class="download" href="io.github.temidaradev.Nushell.flatpakref" download>Download .flatpakref ↓</a>
+<p>Open the file with a Flatpak software center, or run these commands in a terminal.</p>
+<pre>flatpak remote-add --user --if-not-exists riscv https://temidaradev.github.io/riscv-flatpak/riscv.flatpakrepo
+flatpak install --user riscv io.github.temidaradev.Nushell
+flatpak run --user io.github.temidaradev.Nushell</pre>
+<button class="copy">Copy commands</button>
+<p>Community package. Flatpak downloads the upstream release and verifies its checksum. Your home directory stays private.</p><p>For file access, run this inside a project folder you want to share.</p><pre>flatpak run --user --filesystem="$PWD" --cwd="$PWD" io.github.temidaradev.Nushell</pre></dialog></article>
+<article data-kind="Terminal" data-name="ripgrep rg">
+<div class="top"><span class="icon command" style="background:#3d4677" aria-hidden="true">rg</span><span class="tag">Terminal</span></div>
+<h2>ripgrep <small>16.0.0</small></h2>
+<p>Search text and source files with regular expressions.</p>
+<div class="actions"><button class="install" data-dialog="install-rg">Install <span>↓</span></button>
+<a href="https://github.com/BurntSushi/ripgrep">Project ↗</a></div>
+<dialog id="install-rg" aria-label="Install ripgrep">
+<button class="close" aria-label="Close">×</button>
+<h2>Install ripgrep</h2>
+<p>Terminal · 16.0.0 · MIT</p>
+<a class="download" href="io.github.temidaradev.ripgrep.flatpakref" download>Download .flatpakref ↓</a>
+<p>Open the file with a Flatpak software center, or run these commands in a terminal.</p>
+<pre>flatpak remote-add --user --if-not-exists riscv https://temidaradev.github.io/riscv-flatpak/riscv.flatpakrepo
+flatpak install --user riscv io.github.temidaradev.ripgrep
+flatpak run --user io.github.temidaradev.ripgrep --version</pre>
+<button class="copy">Copy commands</button>
+<p>Community package. Flatpak downloads the upstream release and verifies its checksum. Your home directory stays private.</p><p>For file access, run this inside a project folder you want to share.</p><pre>flatpak run --user --filesystem="$PWD" --cwd="$PWD" io.github.temidaradev.ripgrep</pre></dialog></article>
+<article data-kind="Terminal" data-name="riscfetch riscfetch">
+<div class="top"><span class="icon command" style="background:#3d4677" aria-hidden="true">ris</span><span class="tag">Terminal</span></div>
+<h2>riscfetch <small>2.5.0</small></h2>
+<p>Inspect the RISC-V CPU features visible to the sandbox.</p>
+<div class="actions"><button class="install" data-dialog="install-riscfetch">Install <span>↓</span></button>
+<a href="https://github.com/kako-jun/riscfetch">Project ↗</a></div>
+<dialog id="install-riscfetch" aria-label="Install riscfetch">
+<button class="close" aria-label="Close">×</button>
+<h2>Install riscfetch</h2>
+<p>Terminal · 2.5.0 · MIT</p>
+<a class="download" href="io.github.temidaradev.riscfetch.flatpakref" download>Download .flatpakref ↓</a>
+<p>Open the file with a Flatpak software center, or run these commands in a terminal.</p>
+<pre>flatpak remote-add --user --if-not-exists riscv https://temidaradev.github.io/riscv-flatpak/riscv.flatpakrepo
+flatpak install --user riscv io.github.temidaradev.riscfetch
+flatpak run --user io.github.temidaradev.riscfetch --version</pre>
+<button class="copy">Copy commands</button>
+<p>Community package. Flatpak downloads the upstream release and verifies its checksum. Your home directory stays private.</p></dialog></article>
+<article data-kind="Desktop" data-name="RITMO ritmo">
+<div class="top"><img src="io.github.temidaradev.RITMO.png" alt="" width="68" height="68"><span class="tag">Desktop</span></div>
+<h2>RITMO <small>2.8</small></h2>
+<p>Compose Atari POKEY music in a Qt tracker.</p>
+<div class="actions"><button class="install" data-dialog="install-ritmo">Install <span>↓</span></button>
+<a href="https://github.com/gianlucarenzi/RITMO-Music-Tracker">Project ↗</a></div>
+<dialog id="install-ritmo" aria-label="Install RITMO">
+<button class="close" aria-label="Close">×</button>
+<h2>Install RITMO</h2>
+<p>Desktop · 2.8 · GPL-3.0-only</p>
+<a class="download" href="io.github.temidaradev.RITMO.flatpakref" download>Download .flatpakref ↓</a>
+<p>Open the file with a Flatpak software center, or run these commands in a terminal.</p>
+<pre>flatpak remote-add --user --if-not-exists riscv https://temidaradev.github.io/riscv-flatpak/riscv.flatpakrepo
+flatpak install --user riscv io.github.temidaradev.RITMO
+flatpak run --user io.github.temidaradev.RITMO</pre>
+<button class="copy">Copy commands</button>
+<p>Community package. Flatpak downloads the upstream release and verifies its checksum. Your home directory stays private.</p><p>Experimental desktop build. Graphics and audio support vary by board.</p></dialog></article>
+<article data-kind="Desktop" data-name="RustDesk rustdesk">
+<div class="top"><img src="io.github.temidaradev.RustDesk.png" alt="" width="68" height="68"><span class="tag">Desktop</span></div>
+<h2>RustDesk <small>1.5.5</small></h2>
+<p>Connect to remote desktops as a client.</p>
+<div class="actions"><button class="install" data-dialog="install-rustdesk">Install <span>↓</span></button>
+<a href="https://github.com/rustdesk/rustdesk">Project ↗</a></div>
+<dialog id="install-rustdesk" aria-label="Install RustDesk">
+<button class="close" aria-label="Close">×</button>
+<h2>Install RustDesk</h2>
+<p>Desktop · 1.5.5 · AGPL-3.0-only</p>
+<a class="download" href="io.github.temidaradev.RustDesk.flatpakref" download>Download .flatpakref ↓</a>
+<p>Open the file with a Flatpak software center, or run these commands in a terminal.</p>
+<pre>flatpak remote-add --user --if-not-exists riscv https://temidaradev.github.io/riscv-flatpak/riscv.flatpakrepo
+flatpak install --user riscv io.github.temidaradev.RustDesk
+flatpak run --user io.github.temidaradev.RustDesk</pre>
+<button class="copy">Copy commands</button>
+<p>Community package. Flatpak downloads the upstream release and verifies its checksum. Your home directory stays private.</p><p>Experimental desktop build. Graphics and audio support vary by board.</p><p>Client only. This package does not install a system service.</p></dialog></article>
+<article data-kind="Desktop" data-name="SoundCraft soundcraft">
+<div class="top"><img src="io.github.temidaradev.SoundCraft.png" alt="" width="68" height="68"><span class="tag">Desktop</span></div>
+<h2>SoundCraft <small>0.21.0</small></h2>
+<p>Record and mix multitrack audio.</p>
+<div class="actions"><button class="install" data-dialog="install-soundcraft">Install <span>↓</span></button>
+<a href="https://github.com/storytold/soundcraft">Project ↗</a></div>
+<dialog id="install-soundcraft" aria-label="Install SoundCraft">
+<button class="close" aria-label="Close">×</button>
+<h2>Install SoundCraft</h2>
+<p>Desktop · 0.21.0 · Apache-2.0</p>
+<a class="download" href="io.github.temidaradev.SoundCraft.flatpakref" download>Download .flatpakref ↓</a>
+<p>Open the file with a Flatpak software center, or run these commands in a terminal.</p>
+<pre>flatpak remote-add --user --if-not-exists riscv https://temidaradev.github.io/riscv-flatpak/riscv.flatpakrepo
+flatpak install --user riscv io.github.temidaradev.SoundCraft
+flatpak run --user io.github.temidaradev.SoundCraft</pre>
+<button class="copy">Copy commands</button>
+<p>Community package. Flatpak downloads the upstream release and verifies its checksum. Your home directory stays private.</p><p>Experimental desktop build. Graphics and audio support vary by board.</p></dialog></article>
+<article data-kind="Terminal" data-name="SQLite sqlite3">
 <div class="top"><svg class="icon" aria-hidden="true"><use href="#sqlite3"/></svg><span class="tag">Terminal</span></div>
 <h2>SQLite <small>3.55.0</small></h2>
 <p>Query databases and process SQL from the terminal.</p>
@@ -140,7 +397,126 @@ flatpak run --user io.github.temidaradev.Lua -v</pre>
 flatpak install --user riscv io.github.temidaradev.SQLite
 flatpak run --user io.github.temidaradev.SQLite -version</pre>
 <button class="copy">Copy commands</button>
-</dialog></article></section>
+</dialog></article>
+<article data-kind="Terminal" data-name="Starship starship">
+<div class="top"><span class="icon command" style="background:#77411e" aria-hidden="true">sta</span><span class="tag">Terminal</span></div>
+<h2>Starship <small>1.28.0</small></h2>
+<p>Render a customizable shell prompt.</p>
+<div class="actions"><button class="install" data-dialog="install-starship">Install <span>↓</span></button>
+<a href="https://github.com/starship/starship">Project ↗</a></div>
+<dialog id="install-starship" aria-label="Install Starship">
+<button class="close" aria-label="Close">×</button>
+<h2>Install Starship</h2>
+<p>Terminal · 1.28.0 · ISC</p>
+<a class="download" href="io.github.temidaradev.Starship.flatpakref" download>Download .flatpakref ↓</a>
+<p>Open the file with a Flatpak software center, or run these commands in a terminal.</p>
+<pre>flatpak remote-add --user --if-not-exists riscv https://temidaradev.github.io/riscv-flatpak/riscv.flatpakrepo
+flatpak install --user riscv io.github.temidaradev.Starship
+flatpak run --user io.github.temidaradev.Starship --version</pre>
+<button class="copy">Copy commands</button>
+<p>Community package. Flatpak downloads the upstream release and verifies its checksum. Your home directory stays private.</p></dialog></article>
+<article data-kind="Desktop" data-name="Strix strix">
+<div class="top"><img src="io.github.temidaradev.Strix.png" alt="" width="68" height="68"><span class="tag">Desktop</span></div>
+<h2>Strix <small>0.30.0</small></h2>
+<p>Write engineering documents with live calculations.</p>
+<div class="actions"><button class="install" data-dialog="install-strix">Install <span>↓</span></button>
+<a href="https://github.com/nabre/strix">Project ↗</a></div>
+<dialog id="install-strix" aria-label="Install Strix">
+<button class="close" aria-label="Close">×</button>
+<h2>Install Strix</h2>
+<p>Desktop · 0.30.0 · Apache-2.0</p>
+<a class="download" href="io.github.temidaradev.Strix.flatpakref" download>Download .flatpakref ↓</a>
+<p>Open the file with a Flatpak software center, or run these commands in a terminal.</p>
+<pre>flatpak remote-add --user --if-not-exists riscv https://temidaradev.github.io/riscv-flatpak/riscv.flatpakrepo
+flatpak install --user riscv io.github.temidaradev.Strix
+flatpak run --user io.github.temidaradev.Strix</pre>
+<button class="copy">Copy commands</button>
+<p>Community package. Flatpak downloads the upstream release and verifies its checksum. Your home directory stays private.</p><p>Experimental desktop build. Graphics and audio support vary by board.</p></dialog></article>
+<article data-kind="Terminal" data-name="Syncthing syncthing">
+<div class="top"><span class="icon command" style="background:#235168" aria-hidden="true">syn</span><span class="tag">Terminal</span></div>
+<h2>Syncthing <small>2.2.0</small></h2>
+<p>Synchronize folders between devices using a local web interface.</p>
+<div class="actions"><button class="install" data-dialog="install-syncthing">Install <span>↓</span></button>
+<a href="https://github.com/syncthing/syncthing">Project ↗</a></div>
+<dialog id="install-syncthing" aria-label="Install Syncthing">
+<button class="close" aria-label="Close">×</button>
+<h2>Install Syncthing</h2>
+<p>Terminal · 2.2.0 · MPL-2.0</p>
+<a class="download" href="io.github.temidaradev.Syncthing.flatpakref" download>Download .flatpakref ↓</a>
+<p>Open the file with a Flatpak software center, or run these commands in a terminal.</p>
+<pre>flatpak remote-add --user --if-not-exists riscv https://temidaradev.github.io/riscv-flatpak/riscv.flatpakrepo
+flatpak install --user riscv io.github.temidaradev.Syncthing
+flatpak run --user io.github.temidaradev.Syncthing</pre>
+<button class="copy">Copy commands</button>
+<p>Community package. Flatpak downloads the upstream release and verifies its checksum. Your home directory stays private.</p><p>For file access, run this inside a project folder you want to share.</p><pre>flatpak run --user --filesystem="$PWD" --cwd="$PWD" io.github.temidaradev.Syncthing</pre><p>Open http://127.0.0.1:8384 on the same device after launch.</p></dialog></article>
+<article data-kind="Terminal" data-name="Task task">
+<div class="top"><span class="icon command" style="background:#584179" aria-hidden="true">tas</span><span class="tag">Terminal</span></div>
+<h2>Task <small>3.55.0</small></h2>
+<p>Run project automation from a Taskfile.</p>
+<div class="actions"><button class="install" data-dialog="install-task">Install <span>↓</span></button>
+<a href="https://github.com/go-task/task">Project ↗</a></div>
+<dialog id="install-task" aria-label="Install Task">
+<button class="close" aria-label="Close">×</button>
+<h2>Install Task</h2>
+<p>Terminal · 3.55.0 · MIT</p>
+<a class="download" href="io.github.temidaradev.Task.flatpakref" download>Download .flatpakref ↓</a>
+<p>Open the file with a Flatpak software center, or run these commands in a terminal.</p>
+<pre>flatpak remote-add --user --if-not-exists riscv https://temidaradev.github.io/riscv-flatpak/riscv.flatpakrepo
+flatpak install --user riscv io.github.temidaradev.Task
+flatpak run --user io.github.temidaradev.Task --version</pre>
+<button class="copy">Copy commands</button>
+<p>Community package. Flatpak downloads the upstream release and verifies its checksum. Your home directory stays private.</p><p>For file access, run this inside a project folder you want to share.</p><pre>flatpak run --user --filesystem="$PWD" --cwd="$PWD" io.github.temidaradev.Task</pre></dialog></article>
+<article data-kind="Desktop" data-name="VSCodium codium">
+<div class="top"><img src="io.github.temidaradev.VSCodium.png" alt="" width="68" height="68"><span class="tag">Desktop</span></div>
+<h2>VSCodium <small>1.143.17232</small></h2>
+<p>Edit code with the community build of VS Code.</p>
+<div class="actions"><button class="install" data-dialog="install-codium">Install <span>↓</span></button>
+<a href="https://github.com/VSCodium/vscodium">Project ↗</a></div>
+<dialog id="install-codium" aria-label="Install VSCodium">
+<button class="close" aria-label="Close">×</button>
+<h2>Install VSCodium</h2>
+<p>Desktop · 1.143.17232 · MIT</p>
+<a class="download" href="io.github.temidaradev.VSCodium.flatpakref" download>Download .flatpakref ↓</a>
+<p>Open the file with a Flatpak software center, or run these commands in a terminal.</p>
+<pre>flatpak remote-add --user --if-not-exists riscv https://temidaradev.github.io/riscv-flatpak/riscv.flatpakrepo
+flatpak install --user riscv io.github.temidaradev.VSCodium
+flatpak run --user io.github.temidaradev.VSCodium</pre>
+<button class="copy">Copy commands</button>
+<p>Community package. Flatpak downloads the upstream release and verifies its checksum. Your home directory stays private.</p><p>Experimental desktop build. Graphics and audio support vary by board.</p><p>For file access, run this inside a project folder you want to share.</p><pre>flatpak run --user --filesystem="$PWD" --cwd="$PWD" io.github.temidaradev.VSCodium</pre><p>Electron needs a compatible nested sandbox. Some Flatpak hosts block startup.</p></dialog></article>
+<article data-kind="Terminal" data-name="yq yq">
+<div class="top"><span class="icon command" style="background:#134e69" aria-hidden="true">yq</span><span class="tag">Terminal</span></div>
+<h2>yq <small>4.55.1</small></h2>
+<p>Read and transform YAML, JSON, XML and CSV.</p>
+<div class="actions"><button class="install" data-dialog="install-yq">Install <span>↓</span></button>
+<a href="https://github.com/mikefarah/yq">Project ↗</a></div>
+<dialog id="install-yq" aria-label="Install yq">
+<button class="close" aria-label="Close">×</button>
+<h2>Install yq</h2>
+<p>Terminal · 4.55.1 · MIT</p>
+<a class="download" href="io.github.temidaradev.yq.flatpakref" download>Download .flatpakref ↓</a>
+<p>Open the file with a Flatpak software center, or run these commands in a terminal.</p>
+<pre>flatpak remote-add --user --if-not-exists riscv https://temidaradev.github.io/riscv-flatpak/riscv.flatpakrepo
+flatpak install --user riscv io.github.temidaradev.yq
+flatpak run --user io.github.temidaradev.yq --version</pre>
+<button class="copy">Copy commands</button>
+<p>Community package. Flatpak downloads the upstream release and verifies its checksum. Your home directory stays private.</p></dialog></article>
+<article data-kind="Terminal" data-name="zoxide zoxide">
+<div class="top"><span class="icon command" style="background:#235168" aria-hidden="true">zox</span><span class="tag">Terminal</span></div>
+<h2>zoxide <small>0.11.0</small></h2>
+<p>Track frequently visited directories and query their paths.</p>
+<div class="actions"><button class="install" data-dialog="install-zoxide">Install <span>↓</span></button>
+<a href="https://github.com/ajeetdsouza/zoxide">Project ↗</a></div>
+<dialog id="install-zoxide" aria-label="Install zoxide">
+<button class="close" aria-label="Close">×</button>
+<h2>Install zoxide</h2>
+<p>Terminal · 0.11.0 · MIT</p>
+<a class="download" href="io.github.temidaradev.zoxide.flatpakref" download>Download .flatpakref ↓</a>
+<p>Open the file with a Flatpak software center, or run these commands in a terminal.</p>
+<pre>flatpak remote-add --user --if-not-exists riscv https://temidaradev.github.io/riscv-flatpak/riscv.flatpakrepo
+flatpak install --user riscv io.github.temidaradev.zoxide
+flatpak run --user io.github.temidaradev.zoxide --version</pre>
+<button class="copy">Copy commands</button>
+<p>Community package. Flatpak downloads the upstream release and verifies its checksum. Your home directory stays private.</p><p>For file access, run this inside a project folder you want to share.</p><pre>flatpak run --user --filesystem="$PWD" --cwd="$PWD" io.github.temidaradev.zoxide</pre></dialog></article></section>
 <p id="empty" role="status" hidden>No matching apps. Try another search or choose All apps.</p>
 </main>
 <footer><a href="https://github.com/temidaradev/riscv-flatpak#build-and-contribute">Contribute an app ↗</a>
